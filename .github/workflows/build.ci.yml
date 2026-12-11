@@ -23,10 +23,10 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restaurar dependências
-        run: dotnet restore Recevita.sln
+        run: dotnet restore Recevita.slnx
 
       - name: Build
-        run: dotnet build Recevita.sln --no-restore
+        run: dotnet build Recevita.slnx --no-restore
 
       - name: Testes
-        run: dotnet test Recevita.sln --no-build
+        run: dotnet test Recevita.slnx --no-build
