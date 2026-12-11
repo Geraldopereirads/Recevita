@@ -12,6 +12,22 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          MSSQL_SA_PASSWORD: ${{ format('Test-{0}-Aa1!', github.run_id) }}
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "bash -c 'echo > /dev/tcp/localhost/1433'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+          --health-start-period 30s
+    env:
+      ConnectionStrings__ConnectionSQLServer: ${{ format('Server=localhost,1433;Database=recevita;User Id=sa;{0}={1};TrustServerCertificate=True;Encrypt=False', 'Password', format('Test-{0}-Aa1!', github.run_id)) }}
 
     steps:
       - name: Checkout do código
