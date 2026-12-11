@@ -92,3 +92,5 @@ Biblioteca de asserções utilizada nos testes automatizados para tornar as vali
 - [x] Implementar SQL Server
 - [x] Criar Exceptions personalizadas
 - [ ] Integrar Inteligencia Artificial
+- [x] Implementar CI
+- [ ] Implementar CD
