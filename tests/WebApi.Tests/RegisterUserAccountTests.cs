@@ -1,5 +1,6 @@
 ﻿using CommonTestUtilities.Requests;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 using Recevita.Exception;
 using Shouldly;
 using System.Diagnostics.CodeAnalysis;
@@ -19,7 +20,7 @@ public class RegisterUserAccountTests : IClassFixture<WebApplicationFactory<Prog
     public RegisterUserAccountTests(WebApplicationFactory<Program> factory)
     {
         _httpClient = factory.CreateClient();
-
+        var scope = factory.Services.CreateScope();
     }
 
 

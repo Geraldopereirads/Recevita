@@ -36,7 +36,7 @@ public class RegisterUserAccountUseCase : IRegisterUserAccountUseCase
 
         var user = request.Adapt<Domain.Entities.User>();
 
-        user.Password = _passwordHasher.HashPassword(request.Password);
+        user.Password = _passwordHasher.HashPassword(request.Password!);
         await _userWriteOnlyRepository.Add(user);
         await _unitOfWork.Commit();
 
@@ -52,9 +52,9 @@ public class RegisterUserAccountUseCase : IRegisterUserAccountUseCase
 
         var result = validator.Validate(request);
 
-        var nameExist = await _userReadOnlyRepository.ExistActiveUserWithName(request.Name);
+        var nameExist = await _userReadOnlyRepository.ExistActiveUserWithName(request.Name!);
 
-        var emailExist = await _userReadOnlyRepository.ExistActiveUserWithEmail(request.Email);
+        var emailExist = await _userReadOnlyRepository.ExistActiveUserWithEmail(request.Email!);
 
         if (emailExist)
         {
